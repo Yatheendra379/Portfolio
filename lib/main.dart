@@ -8,6 +8,11 @@ const bg = Color(0xff080a0e),
     muted = Color(0xffa8adb6),
     line = Color(0xff2b3038);
 void open(String u) => html.window.open(u, '_blank');
+void downloadResume() {
+  html.AnchorElement(href: 'Yatheendra_Panchumarthi_Resume.pdf')
+    ..download = 'Yatheendra_Panchumarthi_Resume.pdf'
+    ..click();
+}
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -155,9 +160,20 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
                       ),
                     ),
                     const SizedBox(height: 28),
-                    FilledButton(
-                      onPressed: () => go(1),
-                      child: const Text('Explore selected work ↘'),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        FilledButton(
+                          onPressed: () => go(1),
+                          child: const Text('Explore selected work ↘'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: downloadResume,
+                          icon: const Icon(Icons.download_rounded, size: 19),
+                          label: const Text('Download Resume'),
+                        ),
+                      ],
                     ),
                   ],
                 ),
