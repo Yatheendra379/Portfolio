@@ -380,7 +380,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
           ('Cloud platforms', 'AWS, Microsoft Azure, GCP'),
           (
             'AI & automation',
-            'Prompt engineering, Custom GPTs, LLM workflows, MCP',
+            'Python, Workflow Automation, RAG, Vector Databases, Prompt Engineering, Custom GPTs, LLM Workflows, MCP',
           ),
           (
             'Engineering',
