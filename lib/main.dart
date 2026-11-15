@@ -369,7 +369,10 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
         const Heading('03 · CAPABILITIES', 'From interface to infrastructure.'),
         const SizedBox(height: 30),
         for (final x in [
-          ('Front End', 'Flutter, Dart, Android, iOS, React, GetX, BLoC'),
+          (
+            'Front End',
+            'Flutter, Dart, Android, iOS, React.js, JavaScript, TypeScript, GetX, BLoC',
+          ),
           (
             'Backend & data',
             'Java, .NET, Node.js, REST APIs, Firebase, SQL, SQLite, Drift ORM',
