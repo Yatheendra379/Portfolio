@@ -9,6 +9,13 @@ const bg = Color(0xff080a0e),
     line = Color(0xff2b3038);
 void open(String u) => html.window.open(u, '_blank');
 const aiRepository = 'https://github.com/Yatheendra379/ZeptoData-AIPlatform';
+const resumeFile = 'Yatheendra_Panchumarthi_Resume.pdf';
+
+void downloadResume() {
+  html.AnchorElement(href: resumeFile)
+    ..download = resumeFile
+    ..click();
+}
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -171,6 +178,11 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
                             size: 19,
                           ),
                           label: const Text('Explore AI work'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: downloadResume,
+                          icon: const Icon(Icons.download_rounded),
+                          label: const Text('Download Resume'),
                         ),
                       ],
                     ),
@@ -422,13 +434,6 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
             OutlinedButton(
               onPressed: () => open(aiRepository),
               child: const Text('View on GitHub ↗'),
-            ),
-            FilledButton.icon(
-              onPressed: () => html.window.location.assign(
-                '$aiRepository/archive/refs/heads/main.zip',
-              ),
-              icon: const Icon(Icons.download_rounded),
-              label: const Text('Download project ZIP'),
             ),
           ],
         ),
