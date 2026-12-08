@@ -142,7 +142,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Label('FULL STACK MOBILE DEVELOPER · AI GENERALIST'),
+                    const Label('FULL STACK DEVELOPER · AI ENGINEER'),
                     const SizedBox(height: 22),
                     Text(
                       'I engineer products\npeople rely on.',
@@ -257,16 +257,19 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
         'LearnFromMaps',
         'Cross-platform EdTech, progress tracking and AI workflows.',
         '5,000+',
+        'active learners',
       ),
       (
-        'Renewable monitoring',
-        'Real-time energy dashboards across 12+ installations.',
+        'Renewable energy monitoring',
+        'Built real-time dashboards for 12+ installations and reusable Flutter charting components.',
         '30%',
+        'less feature development time',
       ),
       (
-        'Customer systems',
-        'Payments, maps, scheduling and healthcare records.',
+        'E-commerce and healthcare systems',
+        'Built payment, mapping, and scheduling integrations. Optimized e-commerce page loads.',
         '20%',
+        'increase in e-commerce user retention',
       ),
     ];
     return Section(
@@ -289,7 +292,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
                   width: MediaQuery.sizeOf(context).width > 900
                       ? 370
                       : MediaQuery.sizeOf(context).width - 48,
-                  height: 320,
+                  constraints: const BoxConstraints(minHeight: 320),
                   padding: const EdgeInsets.all(26),
                   decoration: BoxDecoration(
                     color: panel,
@@ -312,7 +315,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
                         x.$2,
                         style: const TextStyle(color: muted, height: 1.5),
                       ),
-                      const Spacer(),
+                      const SizedBox(height: 24),
                       Text(
                         x.$3,
                         style: const TextStyle(
@@ -321,6 +324,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
                           fontWeight: FontWeight.w900,
                         ),
                       ),
+                      Text(x.$4, style: const TextStyle(color: muted)),
                     ],
                   ),
                 ),
