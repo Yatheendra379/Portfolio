@@ -8,11 +8,7 @@ const bg = Color(0xff080a0e),
     muted = Color(0xffa8adb6),
     line = Color(0xff2b3038);
 void open(String u) => html.window.open(u, '_blank');
-void downloadResume() {
-  html.AnchorElement(href: 'Yatheendra_Panchumarthi_Resume.pdf')
-    ..download = 'Yatheendra_Panchumarthi_Resume.pdf'
-    ..click();
-}
+const aiRepository = 'https://github.com/Yatheendra379/ZeptoData-AIPlatform';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -35,7 +31,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
-  final keys = List.generate(5, (_) => GlobalKey());
+  final keys = List.generate(6, (_) => GlobalKey());
   late AnimationController a;
   @override
   void initState() {
@@ -169,9 +165,12 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
                           child: const Text('Explore selected work ↘'),
                         ),
                         OutlinedButton.icon(
-                          onPressed: downloadResume,
-                          icon: const Icon(Icons.download_rounded, size: 19),
-                          label: const Text('Download Resume'),
+                          onPressed: () => go(5),
+                          icon: const Icon(
+                            Icons.auto_awesome_outlined,
+                            size: 19,
+                          ),
+                          label: const Text('Explore AI work'),
                         ),
                       ],
                     ),
@@ -380,7 +379,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
           ('Cloud platforms', 'AWS, Microsoft Azure, GCP'),
           (
             'AI & automation',
-            'Python, Workflow Automation, RAG, Vector Databases, Prompt Engineering, Custom GPTs, LLM Workflows, MCP',
+            'Python, FastAPI, Claude Code, LangGraph, Semantic Kernel, AutoGen, Microsoft Agent Framework, MCP, RAG, Chroma, workflow automation, prompt engineering, Custom GPTs',
           ),
           (
             'Engineering',
@@ -398,32 +397,74 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
       ],
     ),
   );
-  Widget capstone() => Container(
-    color: lime,
-    child: const Section(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '04 · AI/ML CAPSTONE',
-            style: TextStyle(color: bg, fontWeight: FontWeight.w800),
-          ),
-          SizedBox(height: 18),
-          Text(
-            'Zepto Data & AI Platform',
-            style: TextStyle(
-              color: bg,
-              fontSize: 50,
-              fontWeight: FontWeight.w900,
+  Widget capstone() => Section(
+    key: keys[5],
+    border: true,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Heading('AI ENGINEERING', 'AI agents and retrieval systems'),
+        const SizedBox(height: 28),
+        aiCard(
+          'Production AI agents',
+          'Built and deployed agents with Python, FastAPI, Semantic Kernel, AutoGen, and Vue.js. Integrated MCP tools, deterministic validation, and human approval before write operations. Used Claude Code for refactoring, debugging, and test development.',
+        ),
+        const SizedBox(height: 16),
+        aiCard(
+          'LLM workflow automation at LearnFromMaps',
+          'Integrated LLM workflows and Custom GPTs into content operations, cutting production turnaround time by 40%.',
+        ),
+        const SizedBox(height: 16),
+        aiCard(
+          'Zepto Data & AI Platform',
+          'An educational AI/ML capstone with a policy-retrieval assistant built using LangGraph, MiniLM embeddings, Chroma, and FastAPI. It includes validated Python ETL, six SQL reports, automated tests, and a reproducible mock-LLM baseline.',
+          actions: [
+            OutlinedButton(
+              onPressed: () => open(aiRepository),
+              child: const Text('View on GitHub ↗'),
             ),
-          ),
-          SizedBox(height: 16),
-          Text(
-            'Python ETL, SQLite analytics, model evaluation, and semantic policy retrieval with MiniLM, Chroma, LangGraph, and FastAPI.',
-            style: TextStyle(color: bg, fontSize: 18, height: 1.5),
-          ),
+            FilledButton.icon(
+              onPressed: () => html.window.location.assign(
+                '$aiRepository/archive/refs/heads/main.zip',
+              ),
+              icon: const Icon(Icons.download_rounded),
+              label: const Text('Download project ZIP'),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  Widget aiCard(
+    String title,
+    String description, {
+    List<Widget> actions = const [],
+  }) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(24),
+    decoration: BoxDecoration(
+      color: panel,
+      border: Border.all(color: line),
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          description,
+          style: const TextStyle(color: muted, fontSize: 16, height: 1.55),
+        ),
+        if (actions.isNotEmpty) ...[
+          const SizedBox(height: 20),
+          Wrap(spacing: 12, runSpacing: 12, children: actions),
         ],
-      ),
+      ],
     ),
   );
   Widget contact() => Section(
