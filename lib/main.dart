@@ -9,13 +9,6 @@ const bg = Color(0xff080a0e),
     line = Color(0xff2b3038);
 void open(String u) => html.window.open(u, '_blank');
 const aiRepository = 'https://github.com/Yatheendra379/ZeptoData-AIPlatform';
-const resumeFile = 'Yatheendra_Panchumarthi_Resume.pdf';
-
-void downloadResume() {
-  html.AnchorElement(href: resumeFile)
-    ..download = resumeFile
-    ..click();
-}
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -179,11 +172,6 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
                           ),
                           label: const Text('Explore AI work'),
                         ),
-                        OutlinedButton.icon(
-                          onPressed: downloadResume,
-                          icon: const Icon(Icons.download_rounded),
-                          label: const Text('Download Resume'),
-                        ),
                       ],
                     ),
                   ],
@@ -217,7 +205,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
           Wrap(
             children: [
               for (final x in [
-                ('5+', 'years building'),
+                ('6+', 'years building'),
                 ('5K+', 'learners reached'),
                 ('60%', 'faster loading'),
                 ('45%', 'fewer crashes'),
@@ -343,7 +331,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
       children: [
         const Heading(
           '02 · EXPERIENCE',
-          'Five years of shipping, optimizing, and leading.',
+          '6+ years of shipping, optimizing, and leading.',
         ),
         const SizedBox(height: 30),
         for (final x in [
@@ -422,6 +410,28 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
         const Heading('AI ENGINEERING', 'AI agents and retrieval systems'),
         const SizedBox(height: 28),
         aiCard(
+          'Dynamic Multi-Modal Personalization System',
+          'Built a concurrent FastAPI service with Llama via Ollama for text, SDXL Turbo for images, and brand-document RAG for a consistent voice. Added caching, deadline-based fallbacks, structured logs, Prometheus metrics, and automated failure and concurrency tests. The Firebase demo runs in fallback mode while live model hosting is pending.',
+          problem:
+              'Generate personalized marketing text and images from customer behavior profiles, with a target of under three seconds per request.',
+          actions: projectLinks(
+            'https://github.com/Yatheendra379/dynamic-multimodal-personalization',
+            'https://multimodal-personalization-379.web.app/',
+          ),
+        ),
+        const SizedBox(height: 16),
+        aiCard(
+          'Autonomous Multi-Agent Research & Decision System',
+          'Built a FastAPI service with four specialized agents running local Llama models via Ollama. Combined BM25, neural embeddings, and reranking with persistent memory, citation validation, evidence checks, human approval, retries, and observability. Passed 14 automated tests and demonstrated multi-source research in 14.5 seconds.',
+          problem:
+              'Research complex topics across multiple sources, assess evidence reliability, and produce a cited decision report within a 30-second target.',
+          actions: projectLinks(
+            'https://github.com/Yatheendra379/autonomous-research-decision-system',
+            'https://research-decision-y379.web.app/',
+          ),
+        ),
+        const SizedBox(height: 16),
+        aiCard(
           'Production AI agents',
           'Built and deployed agents with Python, FastAPI, Semantic Kernel, AutoGen, and Vue.js. Integrated MCP tools, deterministic validation, and human approval before write operations. Used Claude Code for refactoring, debugging, and test development.',
         ),
@@ -445,9 +455,18 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
     ),
   );
 
+  List<Widget> projectLinks(String repository, String demo) => [
+    OutlinedButton(
+      onPressed: () => open(repository),
+      child: const Text('View on GitHub ↗'),
+    ),
+    FilledButton(onPressed: () => open(demo), child: const Text('Open demo ↗')),
+  ];
+
   Widget aiCard(
     String title,
     String description, {
+    String? problem,
     List<Widget> actions = const [],
   }) => Container(
     width: double.infinity,
@@ -465,6 +484,17 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
           style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 10),
+        if (problem != null) ...[
+          const Label('PROBLEM STATEMENT'),
+          const SizedBox(height: 6),
+          Text(
+            problem,
+            style: const TextStyle(color: muted, fontSize: 16, height: 1.55),
+          ),
+          const SizedBox(height: 16),
+          const Label('WHAT I BUILT'),
+          const SizedBox(height: 6),
+        ],
         Text(
           description,
           style: const TextStyle(color: muted, fontSize: 16, height: 1.55),
