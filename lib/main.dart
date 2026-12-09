@@ -350,6 +350,11 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
             'Software Engineer',
             'Irax Tech Private Limited',
           ),
+          (
+            'Oct 2018 — Dec 2019',
+            'Software Engineer Trainee',
+            'Shandy Systems Private Limited',
+          ),
         ])
           ListTile(
             contentPadding: const EdgeInsets.symmetric(vertical: 14),
