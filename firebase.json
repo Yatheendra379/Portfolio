@@ -18,6 +18,14 @@
       {
         "source": "/main.dart.js",
         "headers": [{ "key": "Cache-Control", "value": "no-cache, must-revalidate" }]
+      },
+      {
+        "source": "/Yatheendra_Panchumarthi_CV.pdf",
+        "headers": [
+          { "key": "Content-Type", "value": "application/pdf" },
+          { "key": "Content-Disposition", "value": "attachment; filename=Yatheendra_Panchumarthi_CV.pdf" },
+          { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+        ]
       }
     ],
     "rewrites": [{ "source": "**", "destination": "/index.html" }]
